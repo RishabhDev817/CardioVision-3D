@@ -1,6 +1,10 @@
 # CardioVision AI
 ## AI-Assisted Cardiovascular Decision-Support Prototype
 
+<p align="center">
+  <img src="frontend/public/images/heart-medical-illustration.png" alt="CardioVision 3D Coronary Anatomy Illustration" width="320" />
+</p>
+
 CardioVision AI is an AI-assisted cardiovascular decision-support prototype that uses clinical, physiological, ECG, laboratory, and echocardiographic features to estimate overall coronary artery disease (CAD) probability and vessel-specific stenosis probability for LAD, LCX, and RCA. The predictions are connected to an interactive 3D coronary anatomy visualization and explained using TreeSHAP.
 
 The system combines clinical tabular machine learning with local TreeSHAP explainability and interactive 3D anatomical coronary territory mapping.
@@ -173,11 +177,15 @@ All metrics are empirical and evaluated at the standard decision threshold ($p \
 | **LCX** | **XGBoost** (120 trees, depth 4, lr 0.04) | **0.752 ± 0.027** | **65.6%** | **61.9%** | **50.0%** | **55.3%** | **68.6%** |
 | **RCA** | **XGBoost** (120 trees, depth 4, lr 0.04) | **0.714 ± 0.038** | **67.2%** | **50.0%** | **60.0%** | **54.5%** | **70.2%** |
 
+![CardioVision AI Verified Model Performance](docs/images/model_performance.png)
+
 ### Verified Holdout Confusion Matrices ($N = 61$)
 - **CAD**: $\text{TN}=13,\; \text{FP}=5,\; \text{FN}=5,\; \text{TP}=38$
 - **LAD**: $\text{TN}=13,\; \text{FP}=14,\; \text{FN}=8,\; \text{TP}=26$
 - **LCX**: $\text{TN}=27,\; \text{FP}=8,\; \text{FN}=13,\; \text{TP}=13$
 - **RCA**: $\text{TN}=29,\; \text{FP}=12,\; \text{FN}=8,\; \text{TP}=12$
+
+![CardioVision AI Holdout Confusion Matrices](docs/images/confusion_matrices.png)
 
 ---
 
@@ -350,12 +358,16 @@ CardioVision-3D/
 │   └── models/                            # Persisted joblib artifacts & metadata
 ├── docs/
 │   ├── MODEL_CARD.md                      # Official 13-section Model Card
-│   └── feature_audit_report.md            # Comprehensive feature & leakage audit
+│   ├── feature_audit_report.md            # Comprehensive feature & leakage audit
+│   └── images/                            # Performance & confusion matrix charts
+│       ├── model_performance.png          # 5-Fold CV & Holdout metric comparison
+│       └── confusion_matrices.png         # Holdout (N=61) confusion matrices
 └── frontend/
     ├── index.html                         # Entry HTML
     ├── vite.config.js                     # Vite configuration
     ├── package.json                       # Frontend dependencies
     ├── public/
+    │   ├── images/heart-medical-illustration.png  # Coronary anatomy visual
     │   └── models/heart.glb               # Procedural Three.js 3D human heart mesh (generate_heart_model.mjs)
     └── src/
         ├── App.jsx                        # State orchestration & navigation
